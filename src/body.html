@@ -1,0 +1,83 @@
+<div id="app">
+  <canvas id="gl" aria-label="Офис «Рога и Копыта» в изометрии"></canvas>
+  <div id="tags" aria-hidden="true"></div>
+
+  <header id="hud">
+    <div class="brand"><b>КОНТОРА</b><span id="dayLbl">День 1 · Понедельник</span></div>
+    <div class="clockbox">
+      <div class="clock" id="clock">08:30</div>
+      <div class="speed" role="group" aria-label="Скорость времени">
+        <button type="button" id="sp0" data-act="speed" data-v="0" title="Пауза (пробел)" aria-label="Пауза">II</button>
+        <button type="button" id="sp1" data-act="speed" data-v="1" title="Обычная скорость (1)" aria-label="Обычная скорость">▶</button>
+        <button type="button" id="sp2" data-act="speed" data-v="3" title="Быстро (2)" aria-label="Быстро">▶▶</button>
+        <button type="button" id="sp3" data-act="speed" data-v="8" title="Очень быстро (3)" aria-label="Очень быстро">▶▶▶</button>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><i>Касса</i><b id="stMoney">$50 000</b></div>
+      <div class="stat"><i>Репутация</i><b id="stRep">50</b></div>
+      <div class="stat"><i>Настрой</i><b id="stMood">60%</b></div>
+      <div class="stat"><i>План недели</i><b id="stPlan">—</b></div>
+    </div>
+  </header>
+
+  <nav id="nav" aria-label="Разделы">
+    <button type="button" data-act="nav" data-v="goals" aria-pressed="false">Цели<em id="bdGoals" hidden></em></button>
+    <button type="button" data-act="nav" data-v="tasks" aria-pressed="false">Задачи</button>
+    <button type="button" data-act="nav" data-v="staff" aria-pressed="false">Люди<em id="bdStaff" hidden></em></button>
+    <button type="button" data-act="nav" data-v="inbox" aria-pressed="false">Входящие<em id="bdInbox" hidden></em></button>
+    <button type="button" data-act="nav" data-v="orders" aria-pressed="false">Приказы</button>
+    <button type="button" data-act="nav" data-v="shop" aria-pressed="false">Закупки</button>
+    <button type="button" data-act="nav" data-v="log" aria-pressed="false">Журнал</button>
+    <button type="button" data-act="help" class="q" aria-label="Справка">?</button>
+  </nav>
+
+  <aside id="panel" hidden>
+    <div class="phead"><h2 id="pTitle"></h2><button type="button" class="x" data-act="closePanel" aria-label="Закрыть">×</button></div>
+    <div id="pBody" class="pbody"></div>
+  </aside>
+  <aside id="card" hidden></aside>
+  <div id="toasts" aria-live="polite"></div>
+  <span class="stamp fx" id="fxStamp" hidden></span>
+
+  <div id="tutMark" hidden aria-hidden="true"></div>
+  <section id="coach" hidden aria-live="polite" aria-label="Обучение">
+    <div class="chd"><span id="coachN">Обучение</span><button type="button" id="coachSkip" data-act="start">Пропустить обучение</button></div>
+    <h3 id="coachT"></h3>
+    <p id="coachP"></p>
+    <div class="ra" id="coachB"></div>
+    <span class="stamp ok" id="coachOk" hidden>Готово</span>
+  </section>
+
+  <div id="dialog" hidden>
+    <div id="dChoices" class="dchoices"></div>
+    <canvas id="dPort" class="dport" width="240" height="240"></canvas>
+    <div class="dmain">
+      <div class="dname"><b id="dName"></b><i id="dRole"></i></div>
+      <div class="dbox" id="dBox" role="button" tabindex="0" aria-label="Дальше"><p id="dText"></p><span id="dNext" hidden>▼</span></div>
+    </div>
+  </div>
+
+  <div id="modal" hidden><div class="mbox" id="mBox"></div></div>
+
+  <div id="title">
+    <div class="tin">
+      <p class="tpre">ООО «Рога и Копыта» представляет</p>
+      <h1>КОНТОРА</h1>
+      <div class="tape" aria-hidden="true"><span>ОСТОРОЖНО · БОСС · ОСТОРОЖНО · БОСС · ОСТОРОЖНО · БОСС · ОСТОРОЖНО · БОСС · ОСТОРОЖНО · БОСС ·</span></div>
+      <p class="tsub" id="titleMsg">Съёмная каморка, пять сотрудников, одна кофеварка и ты. Раздавай задачи, принимай отчёты, хвали, штрафуй, увольняй. Выполняй план учредителей, расти до штаб-квартиры и постарайся не обанкротиться.</p>
+      <ul class="tkeys">
+        <li><b>Клик</b> по человеку — досье и разговор, <b>двойной</b> — следить</li>
+        <li><b>Тяни</b> мышью — камера, <b>колесо</b> — зум</li>
+        <li><b>Пробел</b> — пауза, <b>1 2 3</b> — скорость</li>
+      </ul>
+      <div class="tbtns">
+        <button type="button" class="btn hot big" id="contBtn" data-act="continue" hidden>Продолжить</button>
+        <button type="button" class="btn hot big" id="startBtn" data-act="start">Начать смену</button>
+        <button type="button" class="btn big" id="tutBtn" data-act="tutorial">Обучение</button>
+      </div>
+      <p class="tnote" id="saveNote" hidden></p>
+      <p class="tnote">Первый раз? Обучение занимает минут пять, пропустить можно в любой момент. Игра сохраняется сама каждую ночь.</p>
+    </div>
+  </div>
+</div>
